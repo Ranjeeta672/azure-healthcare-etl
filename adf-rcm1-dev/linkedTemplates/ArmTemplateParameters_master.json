@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-rcm1-dev"
+		},
+		"LS_ADLS_Landing_accountKey": {
+			"value": ""
+		},
+		"LS_AzureSQL_HospitalA_password": {
+			"value": ""
+		},
+		"LS_AzureSQL_HospitalB_password": {
+			"value": ""
+		},
+		"LS_Databricks_accessToken": {
+			"value": ""
+		},
+		"LS_ADLS_Landing_properties_typeProperties_url": {
+			"value": "https://strcmdev001.dfs.core.windows.net/"
+		},
+		"LS_ADLS_RCM_properties_typeProperties_url": {
+			"value": "https://strcmdev001.dfs.core.windows.net/"
+		},
+		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"value": "0722-181829-1emzgihn"
+		},
+		"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://kv-rcm-dev-01.vault.azure.net/"
+		},
+		"LS_AzureSQL_HospitalA_properties_typeProperties_server": {
+			"value": "sqlrcmdev001.database.windows.net"
+		},
+		"LS_AzureSQL_HospitalA_properties_typeProperties_database": {
+			"value": "HospitalA"
+		},
+		"LS_AzureSQL_HospitalA_properties_typeProperties_userName": {
+			"value": "sqladmin"
+		},
+		"LS_AzureSQL_HospitalB_properties_typeProperties_server": {
+			"value": "sqlrcmdev001.database.windows.net"
+		},
+		"LS_AzureSQL_HospitalB_properties_typeProperties_database": {
+			"value": "HospitalB"
+		},
+		"LS_AzureSQL_HospitalB_properties_typeProperties_userName": {
+			"value": "sqladmin"
+		},
+		"LS_AzureSql_Hospital_properties_typeProperties_server": {
+			"value": "sqlrcmdev001.database.windows.net"
+		},
+		"LS_AzureSql_Hospital_properties_typeProperties_database": {
+			"value": "@{linkedService().db_name}"
+		},
+		"LS_AzureSql_Hospital_properties_typeProperties_userName": {
+			"value": "sqladmin"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}

@@ -1,0 +1,161 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adf-rcm1-dev"
+		},
+		"LS_ADLS_Landing_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLS_Landing'"
+		},
+		"LS_AzureSQL_HospitalA_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_AzureSQL_HospitalA'"
+		},
+		"LS_AzureSQL_HospitalB_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_AzureSQL_HospitalB'"
+		},
+		"LS_Databricks_accessToken": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accessToken' of 'LS_Databricks'"
+		},
+		"LS_ADLS_Landing_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://strcmdev001.dfs.core.windows.net/"
+		},
+		"LS_ADLS_RCM_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://strcmdev001.dfs.core.windows.net/"
+		},
+		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "0722-181829-1emzgihn"
+		},
+		"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://kv-rcm-dev-01.vault.azure.net/"
+		},
+		"LS_AzureSQL_HospitalA_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "sqlrcmdev001.database.windows.net"
+		},
+		"LS_AzureSQL_HospitalA_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "HospitalA"
+		},
+		"LS_AzureSQL_HospitalA_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sqladmin"
+		},
+		"LS_AzureSQL_HospitalB_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "sqlrcmdev001.database.windows.net"
+		},
+		"LS_AzureSQL_HospitalB_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "HospitalB"
+		},
+		"LS_AzureSQL_HospitalB_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sqladmin"
+		},
+		"LS_AzureSql_Hospital_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "sqlrcmdev001.database.windows.net"
+		},
+		"LS_AzureSql_Hospital_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "@{linkedService().db_name}"
+		},
+		"LS_AzureSql_Hospital_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sqladmin"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adf-rcm1-dev_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_ADLS_Landing_accountKey": {
+						"value": "[parameters('LS_ADLS_Landing_accountKey')]"
+					},
+					"LS_AzureSQL_HospitalA_password": {
+						"value": "[parameters('LS_AzureSQL_HospitalA_password')]"
+					},
+					"LS_AzureSQL_HospitalB_password": {
+						"value": "[parameters('LS_AzureSQL_HospitalB_password')]"
+					},
+					"LS_Databricks_accessToken": {
+						"value": "[parameters('LS_Databricks_accessToken')]"
+					},
+					"LS_ADLS_Landing_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_Landing_properties_typeProperties_url')]"
+					},
+					"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('LS_AzureKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"LS_AzureSQL_HospitalA_properties_typeProperties_server": {
+						"value": "[parameters('LS_AzureSQL_HospitalA_properties_typeProperties_server')]"
+					},
+					"LS_AzureSQL_HospitalA_properties_typeProperties_database": {
+						"value": "[parameters('LS_AzureSQL_HospitalA_properties_typeProperties_database')]"
+					},
+					"LS_AzureSQL_HospitalA_properties_typeProperties_userName": {
+						"value": "[parameters('LS_AzureSQL_HospitalA_properties_typeProperties_userName')]"
+					},
+					"LS_AzureSQL_HospitalB_properties_typeProperties_server": {
+						"value": "[parameters('LS_AzureSQL_HospitalB_properties_typeProperties_server')]"
+					},
+					"LS_AzureSQL_HospitalB_properties_typeProperties_database": {
+						"value": "[parameters('LS_AzureSQL_HospitalB_properties_typeProperties_database')]"
+					},
+					"LS_AzureSQL_HospitalB_properties_typeProperties_userName": {
+						"value": "[parameters('LS_AzureSQL_HospitalB_properties_typeProperties_userName')]"
+					},
+					"LS_ADLS_RCM_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_RCM_properties_typeProperties_url')]"
+					},
+					"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('LS_AzureDatabricks_properties_typeProperties_existingClusterId')]"
+					},
+					"LS_AzureSql_Hospital_properties_typeProperties_server": {
+						"value": "[parameters('LS_AzureSql_Hospital_properties_typeProperties_server')]"
+					},
+					"LS_AzureSql_Hospital_properties_typeProperties_database": {
+						"value": "[parameters('LS_AzureSql_Hospital_properties_typeProperties_database')]"
+					},
+					"LS_AzureSql_Hospital_properties_typeProperties_userName": {
+						"value": "[parameters('LS_AzureSql_Hospital_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}

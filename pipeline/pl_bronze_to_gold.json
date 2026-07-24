@@ -15,7 +15,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/sranjeeta784@gmail.com/Bronze/Bronze_File_Load_Master"
+					"notebookPath": "/Users/sranjeeta784@gmail.com/azure-healthcare-etl/Bronze/Bronze_File_Load_Master"
 				},
 				"linkedServiceName": {
 					"referenceName": "LS_AzureDatabricks",
@@ -42,7 +42,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/sranjeeta784@gmail.com/API extracts/api_master"
+					"notebookPath": "/Users/sranjeeta784@gmail.com/azure-healthcare-etl/API extracts/api_master"
 				},
 				"linkedServiceName": {
 					"referenceName": "LS_AzureDatabricks",
@@ -69,7 +69,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/sranjeeta784@gmail.com/silver/silver_master"
+					"notebookPath": "/Users/sranjeeta784@gmail.com/azure-healthcare-etl/silver/silver_master"
 				},
 				"linkedServiceName": {
 					"referenceName": "LS_AzureDatabricks",
@@ -96,7 +96,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/sranjeeta784@gmail.com/Gold/gold_master"
+					"notebookPath": "/Users/sranjeeta784@gmail.com/azure-healthcare-etl/Gold/gold_master"
 				},
 				"linkedServiceName": {
 					"referenceName": "LS_AzureDatabricks",

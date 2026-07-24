@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "pl_source_to_bronze",
+				"name": "PL_source_to_bronze",
 				"type": "ExecutePipeline",
 				"dependsOn": [],
 				"policy": {
@@ -19,11 +19,11 @@
 				}
 			},
 			{
-				"name": "pl_bronze_to_gold",
+				"name": "PL_bronze_to_gold",
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
-						"activity": "pl_source_to_bronze",
+						"activity": "PL_source_to_bronze",
 						"dependencyConditions": [
 							"Succeeded"
 						]

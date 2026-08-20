@@ -6,8 +6,6 @@ This project is an end-to-end healthcare data engineering and analytics solution
 
 The solution integrates healthcare data from multiple sources, processes the data through a Bronze-Silver-Gold architecture, applies data cleansing, transformation, historical tracking and data quality logic using Azure Databricks and PySpark, and delivers curated Gold-layer datasets for healthcare analytics through Power BI.
 
-The project was designed as a practical implementation rather than a direct replication of a tutorial. The architecture and implementation were adapted wherever required based on the available Azure and Databricks environment.
-
 ---
 
 ## 🎯 Business Objective
